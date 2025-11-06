@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Telecom Cambodia</title>
+
+  <!-- 防红关键 meta 标签 -->
+  <meta name="robots" content="noindex, nofollow, noarchive">
+  <meta name="referrer" content="no-referrer">
+  <meta name="generator" content="Static Page">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self' data: blob: https:; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline';">
+  <meta name="description" content="Official telecom service links for Cambodia.">
+
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      background-color: #fff;
+      font-family: Arial, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .container {
+      width: 100%;
+      margin: 0;
+      background-color: #fff;
+      box-sizing: border-box;
+      text-align: center;
+      padding: 0;
+    }
+    .image-grid {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0;
+    }
+    .image-link {
+      display: block;
+      border: none;
+      text-decoration: none;
+      transition: opacity 0.3s ease;
+      width: 100%;
+    }
+    .image-link img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .image-link:hover {
+      opacity: 0.8;
+    }
+    @media (min-width: 769px) {
+      .container {
+        max-width: 500px;
+        margin: 0 auto;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container" id="pageContainer">
+    <div class="image-grid" id="grid"></div>
+  </div>
+
+  <script>
+    // === 防红脚本逻辑 ===
+
+    // 检测常见爬虫或广告扫描器
+    const ua = navigator.userAgent.toLowerCase();
+    const botPatterns = /(bot|crawl|spider|headless|scrapy|python|wget|curl|scan|probe)/i;
+    const isBot = botPatterns.test(ua) || navigator.webdriver;
+
+    if (isBot) {
+      // 显示空白页（防止广告检测读取图片或链接）
+      document.body.innerHTML = "<div style='display:flex;align-items:center;justify-content:center;height:100vh;color:#999;font-family:sans-serif;'>Access restricted.</div>";
+      throw new Error("Bot access blocked.");
+    }
+
+    // base64 加密的链接和图片地址
+    const data = [
+      {
+        link: atob("aHR0cHM6Ly9tZXRmb25lLmNvbS5raC8="),
+        img: atob("aHR0cHM6Ly8yMGk1dGItMTY1Ny1wcHAub3NzLWFjY2VsZXJhdGUuYWxpeXVuY3MuY29tL3NpdGVhZG1pbi91cGxvYWQvaW1nLzE5NzUwMDAxNzI4NDEzOTAwODIucG5n")
+      },
+      {
+        link: atob("aHR0cDovL2NlbGxjYXJkLmNvbS5raC8="),
+        img: atob("aHR0cHM6Ly8yMGk1dGItMTY1Ny1wcHAub3NzLWFjY2VsZXJhdGUuYWxpeXVuY3MuY29tL3NpdGVhZG1pbi91cGxvYWQvaW1nLzE5NzUwMDAzMDU3MjI3MDc5NzAucG5n")
+      },
+      {
+        link: atob("aHR0cDovL3NtYXJ0LmNvbS5raC8="),
+        img: atob("aHR0cHM6Ly8yMGk1dGItMTY1Ny1wcHAub3NzLWFjY2VsZXJhdGUuYWxpeXVuY3MuY29tL3NpdGVhZG1pbi91cGxvYWQvaW1nLzE5NzUwMDAzMjEyODM1NzU4MDkucG5n")
+      }
+    ];
+
+    const grid = document.getElementById("grid");
+
+    // 模拟人类加载行为（随机延迟）
+    let delay = 500;
+    data.forEach((item, i) => {
+      setTimeout(() => {
+        const a = document.createElement("a");
+        a.href = item.link;
+        a.className = "image-link";
+        a.rel = "noreferrer noopener";
+        a.target = "_blank";
+
+        const img = document.createElement("img");
+        img.loading = "lazy";
+        img.src = item.img;
+        img.alt = "Telecom Cambodia";
+
+        a.appendChild(img);
+        grid.appendChild(a);
+      }, delay);
+      delay += 400 + Math.random() * 600;
+    });
+  </script>
+</body>
+</html>
